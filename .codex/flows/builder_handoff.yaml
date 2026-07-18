@@ -1,0 +1,27 @@
+flow: builder_handoff
+goal: "Turn an idea into a clean agent/team implementation package."
+steps:
+  - id: create_project
+    actor: user
+    description: "Create or open a Builder project."
+  - id: add_boxes
+    actor: user
+    description: "Add architecture boxes for screens, modules, routes, data, agents, design, and security."
+  - id: connect_dependencies
+    actor: user
+    description: "Connect boxes to express implementation dependency order."
+  - id: fill_box_context
+    actor: user
+    description: "Write description, implementation instructions, and agent prompt for each box."
+  - id: link_context
+    actor: user
+    description: "Attach local files and notes to boxes when needed."
+  - id: order_build
+    actor: user
+    description: "Review and reorder the build list."
+  - id: export_handoff
+    actor: system
+    description: "Generate Markdown package and store it in the local Builder archive folder."
+success_criteria:
+  - "The exported package has enough context for a coding agent or teammate to implement the project in order."
+  - "No external service is required to create, edit, or export a project."

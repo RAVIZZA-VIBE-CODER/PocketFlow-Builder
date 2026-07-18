@@ -1,0 +1,16 @@
+schema_version: 1
+purpose: "Routing map for the standalone PocketFlow Builder public repository."
+routes:
+  builder:
+    description: "Phone-first architecture canvas, box editor, linked files/notes, and handoff package generation."
+    module: ".codex/modules/builder.yaml"
+    primary_files:
+      - "src/components/BuilderApp.tsx"
+      - "src/App.tsx"
+      - "src/utils/storage.ts"
+    related:
+      - ".codex/flows/builder_handoff.yaml"
+      - ".codex/contracts/builder_storage.yaml"
+quality_gates:
+  - "npm run lint"
+  - "npm run build"

@@ -1,0 +1,30 @@
+module: builder
+entry_points:
+  - "src/App.tsx"
+  - "src/components/BuilderApp.tsx"
+source_files:
+  - "src/types.ts"
+  - "src/utils/storage.ts"
+  - "src/utils/archiveTracking.ts"
+  - "src/utils/fileValidation.ts"
+  - "src/utils/lifeMemory.ts"
+  - "src/utils/spinoSpeech.ts"
+state:
+  local_storage:
+    - "pocketflow.builder.projects.v1"
+    - "pocketflow.builder.files.v1"
+    - "pocketflow.builder.folders.v1"
+    - "pocketflow.builder.notes.v1"
+  indexed_db:
+    - "pocketflow-builder-blobs/files"
+invariants:
+  - "Builder projects must remain local-first and must not require an external API."
+  - "Public repo must not include personal data, server URLs, access tokens, contact lists, or production credentials."
+  - "Exported handoff packages must be human-readable Markdown."
+  - "Each architecture box can be edited manually and linked to local file/note records."
+risks:
+  - "Large linked blobs live in browser IndexedDB and are browser-profile specific."
+  - "Optional phone dictation bridge exists only when embedded inside PocketFlow OS."
+validation:
+  - "npm run lint"
+  - "npm run build"

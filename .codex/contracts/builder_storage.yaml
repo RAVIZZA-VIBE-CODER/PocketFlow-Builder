@@ -1,0 +1,26 @@
+contract: builder_storage
+storage:
+  projects:
+    key: "pocketflow.builder.projects.v1"
+    shape: "BuilderProject[]"
+  file_metadata:
+    key: "pocketflow.builder.files.v1"
+    shape: "ReceivedFile[]"
+  folders:
+    key: "pocketflow.builder.folders.v1"
+    shape: "StorageFolder[]"
+  notes:
+    key: "pocketflow.builder.notes.v1"
+    shape: "LifeNote[]"
+  blobs:
+    database: "pocketflow-builder-blobs"
+    store: "files"
+    key: "ReceivedFile.id"
+rules:
+  - "Storage is local browser storage only."
+  - "Files imported into Builder must be represented by metadata and optional IndexedDB blobs."
+  - "Builder handoff exports use category builderPackage."
+  - "Tracked archive metadata may be added for easier local organization."
+public_safety:
+  - "Do not seed personal projects or real user files."
+  - "Do not commit generated localStorage, IndexedDB exports, .env files, or private archives."
