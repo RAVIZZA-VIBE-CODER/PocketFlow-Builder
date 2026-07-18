@@ -1,41 +1,93 @@
 # PocketFlow Builder
 
-PocketFlow Builder is a phone-first architecture canvas for vibe-coding teams.
-It turns product ideas into ordered implementation boxes, linked prompts, dependencies,
-handoff notes, and clean build packages that can be passed to Codex, another coding
-agent, or a teammate.
+PocketFlow Builder is a phone-first architecture and prompt-planning canvas by
+Tanuki Labs. It helps builders turn a rough idea into a clean implementation map:
+visual boxes, ordered steps, linked resources, reusable prompts, acceptance criteria,
+and handoff packages that can be given to Codex, a local LLM, or a teammate.
 
-The app was extracted from PocketFlow as a standalone public package. This repository
-contains only the Builder surface and local browser storage helpers. It does not include
-private PocketFlow automations, personal archives, contact lists, server URLs, tokens, or
-phone-only private data.
+It was extracted from the public-safe PocketFlow system as a standalone app for
+vibe-coding teams, hackers, and product builders who want a lightweight planning
+tool that works anywhere, including on low and mid-range Android phones.
 
-## Why It Exists
+[Tanuki Labs](https://www.tanukilabs.fun) ·
+[PocketFlow public system](https://github.com/tommasoedoardoressia99-pixel/PocketFlowFinal)
 
-Teams often lose time because product ideas are discussed in one place, architecture is
-sketched somewhere else, prompts are improvised in chat, and implementation order lives
-only in someone’s head.
+## Screenshots
 
-PocketFlow Builder gives the team a compact phone-shaped planning tool:
+### Visual Architecture Canvas
 
-- Create architecture boxes for UI, backend, database, API, AI-agent prompts, design, security, or custom modules.
-- Drag boxes on a free canvas and connect dependencies visually.
-- Keep a build order that turns the map into an implementation sequence.
-- Write function, character, and prompt instructions per box.
-- Link local archive files and notes to each box.
-- Export a Markdown handoff package for a coding agent or teammate.
-- Work fully in-browser with local storage; no external API is required.
+![PocketFlow Builder canvas graph](docs/screenshots/builder-canvas.png)
+
+### Ordered Build Plan
+
+![PocketFlow Builder ordered box list](docs/screenshots/builder-order-view.png)
+
+### Box Editor With Linked Context
+
+![PocketFlow Builder box editor with linked MemoPad context](docs/screenshots/builder-box-editor.png)
+
+## The Idea
+
+Good builds usually fail before code starts: the plan is scattered, dependencies are
+unclear, prompts are improvised, and assets live in random folders. PocketFlow Builder
+compresses that planning work into one interactive phone canvas.
+
+Each box is a small implementation contract. You define what the box is, why it exists,
+what it depends on, what the agent or developer should build, and how success will be
+checked. The complete canvas becomes a build route instead of a loose chat history.
+
+## What A Box Can Hold
+
+- Build order and system-generated box ID.
+- Type, such as screen, route, API, database, AI prompt, design, security, or custom.
+- Function and objective.
+- Agent character or implementation role.
+- Codex-ready prompt instructions.
+- Dependencies and linked boxes.
+- Acceptance criteria.
+- Expected deliverables.
+- Linked Archive files and project assets.
+- Linked MemoPad notes, summaries, tasks, or voice-captured context.
+
+## Core Workflow
+
+1. Create a project for the product, feature, automation, or experiment.
+2. Add boxes for every important screen, data flow, prompt, backend route, or agent.
+3. Arrange the boxes on the visual canvas and connect dependencies.
+4. Fill each box with instructions, constraints, resources, and acceptance criteria.
+5. Link notes and files from the surrounding PocketFlow workspace when available.
+6. Export a Markdown handoff package that another builder or coding agent can execute.
+
+## How It Connects To PocketFlow
+
+Inside the full PocketFlow system, Builder works as the planning layer:
+
+- **MemoPad** captures notes, meeting thoughts, voice dictation, tasks, and summaries.
+- **Archive** stores files, assets, references, and build resources.
+- **Builder** turns those inputs into structured boxes and agent-ready prompts.
+- **Baloss LLM / local agents** can read the exported plan and help generate or refine
+  implementation steps without relying on external APIs for every small decision.
+
+This standalone public repo keeps the Builder experience while removing private phone
+data, personal archives, automations, contacts, server connections, and credentials.
+
+## Why Phone-First
+
+PocketFlow started as an experiment in making a second-hand Android phone useful as a
+portable build console. Builder follows that constraint: the interface is designed to
+fit a phone, stay readable on a small screen, and let a team plan or revise work while
+moving, commuting, or prototyping away from a laptop.
 
 ## Public Safety
 
-This public repo is intentionally source-neutral and private-data-free.
+This repository is intentionally clean for public use.
 
 - No personal contacts.
 - No email recipient lists.
 - No production server URLs.
 - No API keys or tokens.
 - No private phone archive data.
-- No Moltbook, newsletter, CRM, or relay automation credentials.
+- No private newsletter, CRM, relay, or automation credentials.
 
 ## Run Locally
 
@@ -50,10 +102,10 @@ Open:
 http://localhost:3000
 ```
 
-The preview is intentionally rendered inside an Android-style phone frame because the
-original app is designed for low/mid-range Android phones.
+The preview renders inside an Android-style phone frame because the original app is
+designed for phone use.
 
-## Build
+## Quality Checks
 
 ```bash
 npm run lint
@@ -65,14 +117,15 @@ npm run build
 The `.codex` folder maps the app for coding agents:
 
 - `.codex/codex-map.yaml` routes Builder work.
-- `.codex/modules/builder.yaml` lists the module entry points and invariants.
-- `.codex/flows/builder_handoff.yaml` describes the main user workflow.
+- `.codex/modules/builder.yaml` lists module entry points and invariants.
+- `.codex/flows/builder_handoff.yaml` describes the core handoff workflow.
 - `.codex/contracts/builder_storage.yaml` describes local storage and file shapes.
 
 ## Main Files
 
-- `src/components/BuilderApp.tsx` - the Builder canvas, project editor, export sheet, and box editor.
-- `src/utils/storage.ts` - local project/file/folder persistence.
+- `src/components/BuilderApp.tsx` - canvas, build order, project editor, box editor,
+  context linking, and export sheet.
+- `src/utils/storage.ts` - local project, file, folder, and note persistence.
 - `src/utils/fileValidation.ts` - file naming, size, and destination helpers.
 - `src/utils/spinoSpeech.ts` - local dictation cleanup helpers.
 - `src/App.tsx` - standalone phone-frame shell.
